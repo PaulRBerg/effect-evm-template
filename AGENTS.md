@@ -47,6 +47,17 @@ ESLint owns Tailwind CSS class semantics and React Hooks dependency validation. 
 
 If any command fails, analyze the errors and fix only those related to files you changed.
 
+## Production Verification
+
+For production, enable bot protection in Challenge mode (or its equivalent) on the host or CDN for suspected automated
+traffic on public UI routes. Preserve intended machine access to APIs and webhooks and allow verified crawlers where
+applicable. If the configured host and edge offer no equivalent, report the gap.
+
+After a production deploy, confirm that Vercel has assigned the production alias to the intended ready deployment. Open
+the public origin in a fresh, isolated browser tab without signing in or connecting a wallet. Check that the expected
+disconnected homepage UI renders, such as the “Effect-EVM Template” heading and wallet connection prompt. Vercel Bot
+Protection can challenge `curl`. Avoid `vercel curl` for this check because it can create a persistent bypass secret.
+
 ## Commands
 
 ### Dependency Management
